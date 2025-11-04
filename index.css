@@ -388,7 +388,7 @@ body {
 .hero-banner {
     background: 
         linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),  /* Ini overlay gradient, sesuaikan opacity (0.4-0.6) biar gak terlalu gelap */
-        url('../img/bg-utama.jpg');  /* Ganti 'path/to/gambar-api-anda.jpg' sama URL atau path gambar yang udah kamu punya dari API */
+        url('./img/bg-utama.jpg');  /* Ganti 'path/to/gambar-api-anda.jpg' sama URL atau path gambar yang udah kamu punya dari API */
     background-size: cover;  /* Biar gambar nutupin seluruh area, gak stretch aneh */
     background-position: center;  /* Pusatkan gambarnya */
     background-repeat: no-repeat;  /* Jangan ulang gambarnya */
