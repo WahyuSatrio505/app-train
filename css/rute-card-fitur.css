@@ -1,0 +1,65 @@
+/* === QUICK STATS & FEATURES SCROLL === */
+.quick-stats-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 16px 8px;
+    margin: 0 -8px;
+    scrollbar-width: none; /* Firefox */
+}
+
+.quick-stats-scroll::-webkit-scrollbar{
+    display: none; /* Chrome, Safari */
+}
+
+/* Card dalam scroll */
+.stat-card{
+    flex: 0 0 auto;
+    width: 140px;
+    scroll-snap-align: start;
+    background: var(--neutral-white, #E9F5F3);
+    padding: 16px;
+    border-radius: var(--radius-md, 12px);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(42, 157, 143, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(42, 157, 143, 0.2);
+}
+
+.stat-card i {
+    width: 32px;
+    height: 32px;
+    color: var(--primary-color, #2A9D8F);
+    margin-bottom: 8px;
+}
+
+.stat-card h3{
+    margin: 8px 0;
+    font-size: 1.25rem;
+    color: var(--primary-dark, #264653);
+}
+
+
+.stat-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--neutral-dark, #2B2D42);
+}
+
+/* === DESKTOP: Ganti jadi GRID === */
+@media (min-width: 768px) {
+    .quick-stats-scroll {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        overflow: visible;
+        padding: 0;
+        margin: 0;
+    }
+
+}

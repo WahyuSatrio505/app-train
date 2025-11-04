@@ -1,0 +1,1288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Primary Colors */
+    --primary-color: #00cc8f;
+    --primary-dark: #0052a3;
+    --primary-light: #e6f0ff;
+    
+    /* Accent Colors */
+    --accent-success: #22c55e;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+    
+    /* Neutral Colors */
+    --neutral-dark: #1f2937;
+    --neutral-gray: #6b7280;
+    --neutral-light: #E9F5F3;
+    --neutral-white: #f5fffd;
+    
+    /* Shadows & Borders */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--neutral-light);
+    color: var(--neutral-dark);
+    line-height: 1.6;
+}
+
+/* ==================== LAYOUT UTAMA ==================== */
+
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top:60px;
+    left: 20px;
+    z-index: 1000;
+    color: rgb(132, 222, 162);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 20px;
+    transition: var(--transition);
+}
+
+.mobile-menu-toggle:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* ==================== SIDEBAR ==================== */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--neutral-white);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    transition: var(--transition);
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--neutral-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icon-train {
+    width: 24px;
+    height: 24px;
+    color: var(--primary-color, #2A9D8F);
+    stroke-width: 2.5; /* Tebal garis */
+    transition: all 0.3s ease;
+}
+
+/* Hover: animasi goyang */
+.icon-train:hover {
+    transform: translateX(4px);
+    color: var(--primary-dark, #264653);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.logo h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.close-sidebar {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--neutral-gray);
+}
+
+
+.sidebar-nav {
+    flex: 1;
+    padding: 16px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--neutral-gray);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.nav-item i {
+    font-size: 18px;
+    width: 24px;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--neutral-light);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+
+.main-content {
+    margin-left: 280px;
+    transition: var(--transition);
+}
+
+.top-header {
+    background: var(--neutral-white);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--neutral-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-left h1 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.header-left p {
+    font-size: 14px;
+    color: var(--neutral-gray);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg,
+        var(--primary-light, #24ac95) 0%,
+        #63ff8a 50%,
+        var(--primary-light, #71d7c6) 100%
+    );
+    background-size: 200% 200%;
+    border-radius: var(--radius-md, 8px);
+    color: var(--primary-dark, #4c6772);
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(42, 157, 143, 0.15);
+    transition: all 0.3s ease;
+    animation: gradient-move 4s ease-in-out infinite;
+}
+
+/* === EFEK CAHAYA BERGERAK KIRI → KANAN (AKTIF TERUS!) === */
+.user-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),  /* Cahaya putih lebih terang */
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: shimmer-glow 2s ease-in-out infinite; /* AKTIF SELALU! */
+    pointer-events: none;
+}
+
+/* HOVER: Bikin lebih dramatis (opsional, tapi keren!) */
+.user-info:hover {
+    box-shadow: 0 6px 20px rgba(42, 157, 143, 0.35);
+    transform: translateY(-2px);
+}
+
+.user-info:hover::before {
+    animation-duration: 1.2s; /* Lebih cepat pas hover */
+}
+
+/* === ANIMASI GRADIENT BERGERAK === */
+@keyframes gradient-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* === ANIMASI CAHAYA KIRI → KANAN (LOOP SELAMANYA) === */
+@keyframes shimmer-glow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ICON */
+.user-info i {
+    font-size: 18px;
+    color: var(--primary-color, #2A9D8F);
+    animation: spin 3s linear infinite paused;
+    transition: color 3.3s ease;
+}
+
+/* HOVER: Aktifkan animasi + glow */
+.user-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(42, 157, 143, 0.25);
+}
+
+.user-info:hover i {
+    animation-play-state: running;
+    color: #1a7c6e;
+}
+
+/* ANIMASI 1: Shimmer (Gradient Bergerak) */
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ANIMASI 2: Pulse (Nabrak halus) */
+@keyframes pulse {
+    0%, 100% { 
+        box-shadow: 0 2px 8px rgba(54, 233, 212, 0.272);
+    }
+    50% { 
+        box-shadow: 0 4px 20px rgba(24, 78, 71, 0.3);
+    }
+}
+
+/* ANIMASI 3: Spin Icon (Saat hover) */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Optional: Glow Text */
+.user-info::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(42, 157, 143, 0.1), transparent 70%);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    pointer-events: none;
+}
+
+.user-info:hover::before {
+    opacity: 1;
+}
+
+.user-info i {
+    font-size: 20px;
+}
+
+/* ==================== CONTENT SECTIONS ==================== */
+
+.content {
+    padding: 30px;
+    min-height: calc(100vh - 100px);
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-header {
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--neutral-dark);
+}
+
+.section-header p {
+    color: var(--neutral-gray);
+    font-size: 14px;
+}
+
+.section-title {
+    margin: 40px 0 20px 0;
+}
+
+.section-title h2 {
+    font-size: 24px;
+    color: var(--neutral-dark);
+}
+
+/* ==================== HERO BANNER ==================== */
+
+.hero-banner {
+    background: 
+        linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),  /* Ini overlay gradient, sesuaikan opacity (0.4-0.6) biar gak terlalu gelap */
+        url('../img/bg-utama.jpg');  /* Ganti 'path/to/gambar-api-anda.jpg' sama URL atau path gambar yang udah kamu punya dari API */
+    background-size: cover;  /* Biar gambar nutupin seluruh area, gak stretch aneh */
+    background-position: center;  /* Pusatkan gambarnya */
+    background-repeat: no-repeat;  /* Jangan ulang gambarnya */
+    border-radius: var(--radius-lg);
+    padding: 60px 40px;
+    color: white;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero-banner p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+/* ==================== fiturr ==================== */
+/* === FITUR UNGGULAN: GRID VERTIKAL (KE BAWAH) === */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 kolom */
+    gap: 16px;
+    padding: 16px 8px;
+    margin: 0;
+}
+
+/* === CARD FITUR === */
+.feature-card {
+    background: var(--neutral-white, #E9F5F3);
+    padding: 20px 16px;
+    border-radius: var(--radius-md, 12px);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(42, 157, 143, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* === TEKS: MENYESUAIKAN OTOMATIS (clamp!) === */
+.feature-card h3 {
+    margin: 12px 0 8px;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--primary-dark, #264653);
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.2;
+}
+
+.feature-card p {
+    margin: 0;
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+    color: var(--neutral-dark, #2B2D42);
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+}
+
+/* === ICON === */
+.feature-card i {
+    width: clamp(32px, 6vw, 48px);
+    height: clamp(32px, 6vw, 48px);
+    color: var(--primary-color, #2A9D8F);
+}
+
+/* === HOVER === */
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(42, 157, 143, 0.2);
+}
+
+/* === DESKTOP: 2 KOLOM (RATA KE BAWAH, LEBIH RAPI) === */
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+        gap: 24px;
+        padding: 24px 0;
+    }
+
+    .feature-card {
+        padding: 24px 20px;
+    }
+}
+
+/* === LEBIH BESAR LAGI (Layar lebar) === */
+@media (min-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+        gap: 28px;
+    }
+}
+/* ==================== SEARCH FORM ==================== */
+
+.search-container {
+    background: var(--neutral-white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--neutral-dark);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+    padding-right: 40px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.select-wrapper i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--neutral-gray);
+}
+
+.input-number {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.input-number button {
+    background: var(--neutral-light);
+    border: none;
+    width: 40px;
+    height: 44px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+    color: var(--neutral-dark);
+}
+
+.input-number button:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.input-number input {
+    border: none;
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.radio-option input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.radio-option span {
+    color: var(--neutral-dark);
+    font-weight: 500;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-option input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    margin-top: 2px;
+}
+
+/* ==================== BUTTONS ==================== */
+
+.btn-search {
+    grid-column: 1 / -1;
+    padding: 14px 24px;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--accent-danger);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-logout:hover {
+    background: #dc2626;
+}
+
+.btn-secondary {
+    background: var(--neutral-light);
+    color: var(--neutral-dark);
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+/* ==================== HASIL PENCARIAN ==================== */
+
+.hasil-info {
+    color: var(--neutral-gray);
+    font-size: 14px;
+}
+
+.hasil-pencarian-container {
+    display: grid;
+    gap: 16px;
+}
+
+.train-card {
+    background: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border-left: 4px solid var(--primary-color);
+}
+
+.train-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(5px);
+}
+
+.train-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+.train-info h3 {
+    font-size: 18px;
+    color: var(--neutral-dark);
+    margin-bottom: 4px;
+}
+
+.train-info p {
+    color: var(--neutral-gray);
+    font-size: 13px;
+}
+
+.train-route {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--neutral-light);
+    border-bottom: 1px solid var(--neutral-light);
+}
+
+.station {
+    text-align: center;
+}
+
+.station-time {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--neutral-dark);
+}
+
+.station-name {
+    font-size: 13px;
+    color: var(--neutral-gray);
+}
+
+.route-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, transparent 50%, var(--primary-color) 100%);
+    position: relative;
+}
+
+.route-line::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--primary-color);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.train-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.detail-item {
+    text-align: center;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: var(--neutral-gray);
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.train-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.price-section {
+    text-align: right;
+}
+
+.price-label {
+    font-size: 12px;
+    color: var(--neutral-gray);
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-success);
+}
+
+.btn-pesan {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/* ==================== BOOKING FORM ==================== */
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.booking-summary {
+    background: var(--neutral-white);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.booking-summary h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--neutral-dark);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--neutral-light);
+}
+
+.booking-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-message {
+    color: var(--neutral-gray);
+    text-align: center;
+    padding: 20px 0;
+}
+
+.summary-item {
+    padding: 12px;
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+}
+
+.summary-item strong {
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.booking-form {
+    background: var(--neutral-white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.booking-form h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--neutral-dark);
+}
+
+.passenger-forms {
+    margin-bottom: 24px;
+}
+
+.passenger-form {
+    background: var(--primary-light);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.passenger-form:last-child {
+    margin-bottom: 0;
+}
+
+.passenger-form .form-group {
+    margin-bottom: 16px;
+}
+
+.passenger-form .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.btn-pesan {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* ==================== RIWAYAT TIKET ==================== */
+
+.filter-bar {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.filter-select {
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-md);
+    background: var(--neutral-white);
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.filter-select:hover {
+    border-color: var(--primary-color);
+}
+
+.riwayat-container {
+    display: grid;
+    gap: 16px;
+}
+
+.tiket-card {
+    background: var(--neutral-white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tiket-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.tiket-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.tiket-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.tiket-number {
+    font-weight: 700;
+    color: var(--neutral-dark);
+}
+
+.tiket-status {
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-confirmed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+.status-completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.tiket-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    font-size: 13px;
+}
+
+.tiket-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.tiket-detail-label {
+    color: var(--neutral-gray);
+    margin-bottom: 2px;
+}
+
+.tiket-detail-value {
+    font-weight: 600;
+    color: var(--neutral-dark);
+}
+
+.tiket-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-detail {
+    padding: 8px 16px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.btn-detail:hover {
+    background: var(--primary-dark);
+}
+
+.btn-cancel {
+    padding: 8px 16px;
+    background: var(--accent-danger);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.btn-cancel:hover {
+    background: #dc2626;
+}
+
+/* ==================== EMPTY STATE ==================== */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    font-size: 48px;
+    color: var(--neutral-light);
+    margin-bottom: 16px;
+}
+
+.empty-state p {
+    color: var(--neutral-gray);
+    font-size: 16px;
+}
+
+/* ==================== MODAL ==================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: var(--neutral-white);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 600px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--neutral-gray);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close:hover {
+    color: var(--neutral-dark);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 1024px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        left: -280px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .close-sidebar {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .top-header {
+        padding: 16px 20px;
+    }
+
+    .header-left h1 {
+        font-size: 20px;
+    }
+
+    .header-left p {
+        font-size: 12px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .hero-banner {
+        padding: 40px 24px;
+    }
+
+    .hero-banner h1 {
+        font-size: 28px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tiket-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tiket-actions {
+        width: 100%;
+    }
+
+    .btn-detail,
+    .btn-cancel {
+        flex: 1;
+    }
+
+    .train-route {
+        flex-direction: column;
+    }
+
+    .route-line {
+        height: 40px;
+        width: 2px;
+    }
+
+    .search-container {
+        padding: 20px;
+    }
+
+    .booking-form {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-banner h1 {
+        font-size: 22px;
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 20% auto;
+        padding: 20px;
+    }
+
+    .tiket-details {
+        grid-template-columns: 1fr;
+    }
+
+    .train-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .train-footer {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .price-section {
+        text-align: center;
+    }
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--neutral-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neutral-gray);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
